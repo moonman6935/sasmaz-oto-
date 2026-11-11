@@ -6,16 +6,8 @@ Gönderilecek dosya: `Bayram Can Aslan - CV.pdf`
 
 ## Göndermeden önce
 
-1. `cv/index.html` içinde e-postanın doğru olduğunu kontrol edin.
-2. Telefon numarası bu dosyada yok. İletişim satırına kendi numaranızı ekleyin:
-
-```html
-İzmir<br />
-cannaslann99@gmail.com<br />
-0532 000 00 00
-```
-
-3. PDF’i yeniden alın:
+1. İletişim satırı `cv/index.html` içindedir. Telefon: +90 532 594 12 09. E-posta: cannaslann99@gmail.com.
+2. Bir satırı değiştirdiyseniz PDF’i yeniden alın:
 
 ```bash
 bash cv/yazdir.sh
