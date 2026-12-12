@@ -1,24 +1,19 @@
-# Bayram Can Aslan — bilgi işlem destek CV’si
+# Şaşmaz Oto
 
-Son kullanıcı destek, bilgi işlem destek elemanı ve bilgi işlem personeli ilanları için tek sayfalık CV.
+Ankara için 7/24 çekici, yol yardım ve araç tamiri sitesi. Hareketli çekici animasyonu, usta–ekip sefer sahnesi ve etkileşimli tamir atölyesi içerir.
 
-Gönderilecek dosya: `Bayram Can Aslan - CV.pdf`
-
-## Göndermeden önce
-
-1. İletişim satırı `cv/index.html` içindedir. Telefon: +90 532 594 12 09. E-posta: cannaslann99@gmail.com.
-2. Bir satırı değiştirdiyseniz PDF’i yeniden alın:
+## Çalıştırma
 
 ```bash
-bash cv/yazdir.sh
+npm install
+npm run dev
 ```
 
-Bilgisayarda Chrome yüklü değilse `cv/index.html` dosyasını tarayıcıda açıp “PDF olarak kaydet” deyin. Kenar boşluklarını yok sayın, kağıt A4 olsun.
+Tarayıcıda `http://127.0.0.1:3000` adresini açın.
 
-## Bu sürüm neye göre yazıldı
+## İletişim
 
-İlanın aradığı iş ön planda: yerinde kullanıcı, bilgisayar, yazıcı, Windows, hesap ve şifre, temel ağ.
-
-Unvanlar bu ilanın diliyle yazıldı: bilgi işlem personeli, bilgi işlem destek elemanı, bilgisayar teknisyeni. Sertifika satırında sadece ağ temelleri ve ISO 27001 bilgi güvenliği var.
-
-Güvenlik veya yöneticilik ilanına başvururken ayrı bir CV kullanın. LinkedIn başlığını da bu CV ile aynı dile çekin: “Bilgi İşlem Destek Elemanı | Son Kullanıcı Desteği | İzmir”. İK, CV ile profili yan yana okur.
+- Telefon / WhatsApp: 0536 428 06 18
+- Adres: Şaşmaz Oto Sanayi Sitesi, Ankara
+- Çalışma saatleri: Her gün, 24 saat
+- E-posta: kadirusta175@gmail.com

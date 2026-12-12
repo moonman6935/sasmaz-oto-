@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { Barlow_Condensed, Outfit } from "next/font/google";
+import "./globals.css";
+
+const outfit = Outfit({
+  variable: "--font-sans",
+  subsets: ["latin", "latin-ext"],
+});
+
+const barlow = Barlow_Condensed({
+  variable: "--font-display",
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700", "800"],
+});
+
+export const metadata: Metadata = {
+  title: "Şaşmaz Oto | 7/24 Çekici ve Araç Tamiri — Ankara",
+  description:
+    "Şaşmaz Oto: Ankara'da gece gündüz yol yardım, çekici ve araç tamiri. Telefonla usta ve ekip yola çıkar. 0536 428 06 18",
+  openGraph: {
+    title: "Şaşmaz Oto | 7/24 Çekici ve Araç Tamiri",
+    description:
+      "Gece gündüz açığız. Telefon veya WhatsApp ile usta ve ekip yola çıkar.",
+    locale: "tr_TR",
+    type: "website",
+  },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="tr"
+      className={`${outfit.variable} ${barlow.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col font-sans">{children}</body>
+    </html>
+  );
+}
