@@ -58,9 +58,10 @@ export function DispatchScene() {
               phase,
             )}
           >
-            <div className="garage absolute bottom-[28%] left-[8%] h-[58%] w-[42%] overflow-hidden rounded-t-lg border border-[#78716c]/40 bg-[#292524]">
-              <div className="garage-door absolute inset-0 bg-[repeating-linear-gradient(180deg,#44403c_0_14px,#57534e_14px_16px)]" />
-              <div className="team absolute bottom-3 left-1/2 flex -translate-x-1/2 items-end gap-3 opacity-0">
+            <div className="garage absolute bottom-[28%] left-[8%] h-[58%] w-[42%] overflow-hidden rounded-t-lg border border-[#78716c]/40 bg-[#1c1917]">
+              <div className="absolute inset-x-3 bottom-3 top-8 rounded-sm bg-[#0c0a09]/70" />
+              <div className="garage-door absolute inset-0 z-10 bg-[repeating-linear-gradient(180deg,#44403c_0_14px,#57534e_14px_16px)]" />
+              <div className="team absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-end gap-3 opacity-0">
                 <div className="flex flex-col items-center">
                   <div className="size-8 rounded-full bg-[#fb8500]" />
                   <div className="mt-1 h-10 w-6 rounded-md bg-[#1c1917]" />

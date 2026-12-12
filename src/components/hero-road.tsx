@@ -28,6 +28,7 @@ export function HeroRoad() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button
+              nativeButton={false}
               render={<a href={`tel:${contact.phoneTel}`} />}
               className="h-12 gap-2 rounded-md bg-[#fb8500] px-6 text-base font-semibold text-[#0c1420] hover:bg-[#ffb703]"
             >
@@ -35,6 +36,7 @@ export function HeroRoad() {
               {contact.phoneDisplay}
             </Button>
             <Button
+              nativeButton={false}
               render={
                 <a
                   href={contact.whatsappUrl}
@@ -60,7 +62,7 @@ export function HeroRoad() {
           </div>
           <div className="tow-track absolute bottom-[18%] left-0 w-full">
             <div className="tow-runner">
-              <TowTruck className="h-auto w-[280px] drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)] sm:w-[340px] md:w-[380px]" />
+              <TowTruck className="h-auto w-[320px] drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)] sm:w-[400px] md:w-[460px]" />
             </div>
           </div>
           <div className="speed-lines absolute bottom-[36%] left-[8%] h-16 w-[40%] opacity-40" />

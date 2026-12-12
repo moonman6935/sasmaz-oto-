@@ -42,6 +42,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Button
+            nativeButton={false}
             render={<a href={`tel:${contact.phoneTel}`} />}
             className="hidden h-10 gap-2 rounded-md bg-[#fb8500] px-4 text-sm font-semibold text-[#0c1420] hover:bg-[#ffb703] sm:inline-flex"
           >

@@ -105,6 +105,7 @@ export function ContactBlock() {
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button
+            nativeButton={false}
             render={<a href={`tel:${contact.phoneTel}`} />}
             className="h-12 gap-2 rounded-md bg-[#fb8500] px-6 text-base font-semibold text-[#0c1420] hover:bg-[#ffb703]"
           >
@@ -112,6 +113,7 @@ export function ContactBlock() {
             Hemen Ara
           </Button>
           <Button
+            nativeButton={false}
             render={
               <a
                 href={contact.whatsappUrl}
