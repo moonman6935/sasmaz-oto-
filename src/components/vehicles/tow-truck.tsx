@@ -94,17 +94,18 @@ export function TowTruck({
         {/* Mirror */}
         <rect x="236" y="96" width="20" height="10" rx="2" fill="#1e293b" />
         <rect x="252" y="98" width="8" height="5" rx="1" fill="#94a3b8" />
-        {/* Brand on cabin door — never covered by payload */}
-        <rect x="108" y="136" width="112" height="28" rx="4" fill={`url(#${amber})`} />
+        {/* Brand on cabin — above fender, system font for SVG reliability */}
+        <rect x="112" y="100" width="104" height="26" rx="4" fill={`url(#${amber})`} />
         <text
           x="164"
-          y="156"
+          y="119"
           textAnchor="middle"
+          dominantBaseline="middle"
           fill="#0c1420"
-          fontSize="18"
+          fontSize="17"
           fontWeight="800"
-          fontFamily="Barlow Condensed, Arial Narrow, sans-serif"
-          letterSpacing="1.5"
+          fontFamily="Arial Black, Impact, sans-serif"
+          letterSpacing="1.2"
           transform={
             faceRight ? "translate(164 0) scale(-1 1) translate(-164 0)" : undefined
           }
