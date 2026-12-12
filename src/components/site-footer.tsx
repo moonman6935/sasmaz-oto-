@@ -12,6 +12,18 @@ export function SiteFooter() {
         </p>
         <p>© 2026 Şaşmaz Oto · {contact.address}</p>
       </div>
+      <p className="mx-auto mt-6 max-w-6xl border-t border-white/5 pt-5 pl-5 pr-24 text-xs sm:px-8 sm:text-center">
+        Bu site{" "}
+        <a
+          href="https://dexbt.tr"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-slate-300 underline decoration-[#ffb020]/60 underline-offset-4 transition-colors hover:text-[#ffb020]"
+        >
+          Dex Bilgi Teknolojileri
+        </a>{" "}
+        tarafından yapılmıştır, tüm hakları saklıdır.
+      </p>
     </footer>
   );
 }
