@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   BatteryCharging,
-  CircleDot,
   Disc3,
   Gauge,
   type LucideIcon,
+  Wrench,
 } from "lucide-react";
 import type { MouseEvent } from "react";
 import { RevealItem, ScrollOrchestra } from "@/components/scroll-reveal";
@@ -21,11 +21,6 @@ const small: { icon: LucideIcon; title: string; copy: string }[] = [
     copy: "Aracınız çalışmıyorsa yerinde takviye ve akü kontrolü.",
   },
   {
-    icon: CircleDot,
-    title: "Lastik",
-    copy: "Patlak lastikte yol kenarında hızlı müdahale.",
-  },
-  {
     icon: Gauge,
     title: "Motor Arıza",
     copy: "Arıza tespiti ve atölyede onarım.",
@@ -34,6 +29,11 @@ const small: { icon: LucideIcon; title: string; copy: string }[] = [
     icon: Disc3,
     title: "Fren & Balata",
     copy: "Fren sistemi kontrolü ve balata değişimi.",
+  },
+  {
+    icon: Wrench,
+    title: "Genel Bakım",
+    copy: "Periyodik bakım ve yola çıkmadan önce genel kontrol.",
   },
 ];
 

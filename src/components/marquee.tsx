@@ -5,7 +5,6 @@ const words = [
   "Çekici",
   "Yol Yardım",
   "Akü Takviye",
-  "Lastik",
   "Motor Arıza",
   "Fren & Balata",
   "Araç Tamiri",
