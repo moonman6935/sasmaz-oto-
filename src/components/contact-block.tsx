@@ -1,173 +1,98 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RevealItem, ScrollOrchestra } from "@/components/scroll-reveal";
-import { TowTruck } from "@/components/vehicles/tow-truck";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { contact } from "@/lib/contact";
 
+const details = [
+  { icon: MapPin, label: "Adres", value: contact.address },
+  { icon: Clock3, label: "Çalışma saatleri", value: contact.hours },
+  {
+    icon: Mail,
+    label: "E-posta",
+    value: contact.email,
+    href: `mailto:${contact.email}`,
+  },
+];
+
 export function ContactBlock() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const parkX = useTransform(scrollYProgress, [0, 1], ["-10%", "8%"]);
-  const cardY = useTransform(scrollYProgress, [0, 1], [30, -20]);
-
   return (
-    <section
-      id="iletisim"
-      ref={ref}
-      className="relative overflow-hidden bg-[#0c1420] py-24 text-[#edf2f4] sm:py-32"
-    >
-      <div className="contact-orbit absolute -right-20 top-10 size-72 rounded-full border border-[#ffb703]/15" />
-      <div className="contact-orbit delay absolute -left-16 bottom-8 size-56 rounded-full border border-[#fb8500]/10" />
+    <section id="iletisim" className="relative overflow-hidden py-24 sm:py-32">
+      <div className="contact-glow pointer-events-none absolute left-1/2 top-0 size-[720px] -translate-x-1/2 -translate-y-1/3 rounded-full" />
 
-      <motion.div
-        className="pointer-events-none absolute bottom-8 left-[4%] w-[min(420px,70vw)] opacity-30 md:opacity-45"
-        style={{ x: parkX }}
-        aria-hidden="true"
-      >
-        <TowTruck className="h-auto w-full" rolling={false} showPayload={false} />
-      </motion.div>
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative mx-auto max-w-6xl px-5 text-center sm:px-8">
         <ScrollOrchestra>
           <RevealItem>
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#ffb703]">
-                İletişim
-              </p>
-              <h2 className="mt-3 font-display text-4xl tracking-wide text-[#ffb703] sm:text-5xl">
-                GECE GÜNDÜZ AÇIĞIZ
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#cbd5e1] sm:text-lg">
-                Şaşmaz Oto Sanayi Sitesi&apos;nden Ankara&apos;ya 7/24 yol yardım
-                ve araç tamiri.
-              </p>
-            </div>
+            <p className="eyebrow">İletişim</p>
+            <h2 className="section-title mx-auto mt-3 max-w-3xl">
+              Gece gündüz açığız.
+            </h2>
+            <p className="mx-auto mt-4 max-w-md text-slate-400">
+              Bir telefonla usta ve ekip yola çıksın.
+            </p>
           </RevealItem>
 
-          <motion.div className="mt-10 grid gap-4 sm:grid-cols-2" style={{ y: cardY }}>
-            <RevealItem>
-              <a
-                href={`tel:${contact.phoneTel}`}
-                className="group flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-5 transition hover:border-[#ffb703]/50 hover:bg-white/10"
-              >
-                <span className="rounded-md bg-[#fb8500]/15 p-2 text-[#ffb703] transition group-hover:scale-110">
-                  <Phone className="size-5" />
-                </span>
-                <span>
-                  <span className="block text-xs uppercase tracking-[0.18em] text-[#94a3b8]">
-                    Telefon
-                  </span>
-                  <span className="mt-1 block font-display text-2xl tracking-wide text-white">
-                    {contact.phoneDisplay}
-                  </span>
-                </span>
-              </a>
-            </RevealItem>
-
-            <RevealItem>
-              <a
-                href={contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-5 transition hover:border-[#25D366]/50 hover:bg-white/10"
-              >
-                <span className="rounded-md bg-[#25D366]/15 p-2 text-[#25D366] transition group-hover:scale-110">
-                  <MessageCircle className="size-5" />
-                </span>
-                <span>
-                  <span className="block text-xs uppercase tracking-[0.18em] text-[#94a3b8]">
-                    WhatsApp
-                  </span>
-                  <span className="mt-1 block font-display text-2xl tracking-wide text-white">
-                    {contact.phoneDisplay}
-                  </span>
-                </span>
-              </a>
-            </RevealItem>
-
-            <RevealItem>
-              <div className="flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
-                <span className="rounded-md bg-white/10 p-2 text-[#ffb703]">
-                  <MapPin className="size-5" />
-                </span>
-                <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-[#94a3b8]">Adres</div>
-                  <div className="mt-1 text-base leading-relaxed text-white sm:text-lg">
-                    {contact.address}
-                  </div>
-                </div>
-              </div>
-            </RevealItem>
-
-            <RevealItem>
-              <div className="flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
-                <span className="rounded-md bg-white/10 p-2 text-[#ffb703]">
-                  <Clock3 className="size-5" />
-                </span>
-                <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-[#94a3b8]">
-                    Çalışma saatleri
-                  </div>
-                  <div className="mt-1 text-base leading-relaxed text-white sm:text-lg">
-                    {contact.hours}
-                  </div>
-                </div>
-              </div>
-            </RevealItem>
-
-            <RevealItem className="sm:col-span-2">
-              <a
-                href={`mailto:${contact.email}`}
-                className="group flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-5 transition hover:border-[#ffb703]/50 hover:bg-white/10"
-              >
-                <span className="rounded-md bg-white/10 p-2 text-[#ffb703] transition group-hover:scale-110">
-                  <Mail className="size-5" />
-                </span>
-                <span>
-                  <span className="block text-xs uppercase tracking-[0.18em] text-[#94a3b8]">
-                    E-posta
-                  </span>
-                  <span className="mt-1 block text-base text-white sm:text-lg">
-                    {contact.email}
-                  </span>
-                </span>
-              </a>
-            </RevealItem>
-          </motion.div>
+          <RevealItem>
+            <motion.a
+              href={`tel:${contact.phoneTel}`}
+              whileHover={{ scale: 1.03 }}
+              className="mt-10 inline-block bg-[linear-gradient(90deg,#ffb020,#ff7a00)] bg-clip-text font-display text-6xl font-extrabold tracking-tight text-transparent sm:text-8xl lg:text-9xl"
+            >
+              {contact.phoneDisplay}
+            </motion.a>
+          </RevealItem>
 
           <RevealItem>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <Button
                 nativeButton={false}
                 render={<a href={`tel:${contact.phoneTel}`} />}
-                className="h-12 gap-2 rounded-md bg-[#fb8500] px-6 text-base font-semibold text-[#0c1420] hover:bg-[#ffb703]"
+                className="cta-glow h-14 gap-2.5 rounded-full bg-[linear-gradient(90deg,#ffb020,#ff7a00)] px-8 text-base font-bold text-[#0b1220] hover:brightness-110"
               >
-                <Phone className="size-4" />
+                <Phone className="size-5" />
                 Hemen Ara
               </Button>
               <Button
                 nativeButton={false}
                 render={
-                  <a
-                    href={contact.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
+                  <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" />
                 }
-                className="h-12 gap-2 rounded-md bg-[#25D366] px-6 text-base font-semibold text-white hover:bg-[#1ebe57]"
+                className="h-14 gap-2.5 rounded-full bg-[#25D366] px-8 text-base font-bold text-white hover:bg-[#1ebe57]"
               >
-                <MessageCircle className="size-4" />
+                <WhatsAppIcon className="size-6" />
                 WhatsApp&apos;tan Yaz
               </Button>
             </div>
           </RevealItem>
+
+          <div className="mt-16 grid gap-4 text-left sm:grid-cols-3">
+            {details.map(({ icon: Icon, label, value, href }) => {
+              const Tag = href ? "a" : "div";
+              return (
+                <RevealItem key={label}>
+                  <Tag
+                    href={href}
+                    className="group flex h-full items-start gap-4 rounded-3xl border border-white/10 bg-[#0d1525] p-6 transition hover:border-[#ffb020]/40"
+                  >
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#ffb020]/10 text-[#ffb020]">
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                        {label}
+                      </span>
+                      <span className="mt-1.5 block break-words text-base text-white">
+                        {value}
+                      </span>
+                    </span>
+                  </Tag>
+                </RevealItem>
+              );
+            })}
+          </div>
         </ScrollOrchestra>
       </div>
     </section>

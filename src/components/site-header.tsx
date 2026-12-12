@@ -1,5 +1,6 @@
 "use client";
 
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -7,33 +8,38 @@ import { contact } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "#cekici", label: "Çekici" },
+  { href: "#hizmetler", label: "Hizmetler" },
+  { href: "#surec", label: "Nasıl Çalışır" },
   { href: "#tamir", label: "Araç Tamiri" },
-  { href: "#sefer", label: "Usta Seferi" },
   { href: "#iletisim", label: "İletişim" },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (value) => setScrolled(value > 24));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0c1420]/88 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#ust" className="group flex items-baseline gap-2">
-          <span className="font-display text-2xl tracking-[0.04em] text-[#ffb703] transition group-hover:text-[#ffd166] sm:text-3xl">
-            ŞAŞMAZ OTO
-          </span>
-          <span className="hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8d99ae] sm:inline">
-            7/24
-          </span>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition duration-300",
+        scrolled || open
+          ? "border-b border-white/10 bg-[#060b15]/85 backdrop-blur-md"
+          : "border-b border-transparent",
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <a href="#ust" className="font-display text-2xl font-extrabold tracking-wide text-white">
+          ŞAŞMAZ <span className="text-[#ffb020]">OTO</span>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#edf2f4]/80 transition hover:text-[#ffb703]"
+              className="nav-link text-sm font-medium text-slate-300 transition hover:text-white"
             >
               {link.label}
             </a>
@@ -44,15 +50,16 @@ export function SiteHeader() {
           <Button
             nativeButton={false}
             render={<a href={`tel:${contact.phoneTel}`} />}
-            className="hidden h-10 gap-2 rounded-md bg-[#fb8500] px-4 text-sm font-semibold text-[#0c1420] hover:bg-[#ffb703] sm:inline-flex"
+            className="hidden h-10 gap-2 rounded-full bg-white px-5 text-sm font-bold text-[#0b1220] hover:bg-[#ffb020] sm:inline-flex"
           >
             <Phone className="size-4" />
-            Hemen Ara
+            {contact.phoneDisplay}
           </Button>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-md border border-white/15 text-[#edf2f4] md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-white md:hidden"
             aria-label={open ? "Menüyü kapat" : "Menüyü aç"}
+            aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -60,18 +67,13 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div
-        className={cn(
-          "border-t border-white/10 bg-[#0c1420] md:hidden",
-          open ? "block" : "hidden",
-        )}
-      >
-        <div className="flex flex-col gap-1 px-4 py-3">
+      {open && (
+        <div className="flex flex-col gap-1 border-t border-white/10 px-5 py-3 md:hidden">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2.5 text-sm font-medium text-[#edf2f4]/90 hover:bg-white/5 hover:text-[#ffb703]"
+              className="rounded-xl px-3 py-3 text-base font-medium text-slate-200 hover:bg-white/5"
               onClick={() => setOpen(false)}
             >
               {link.label}
@@ -79,14 +81,14 @@ export function SiteHeader() {
           ))}
           <a
             href={`tel:${contact.phoneTel}`}
-            className="mt-1 inline-flex items-center justify-center gap-2 rounded-md bg-[#fb8500] px-3 py-2.5 text-sm font-semibold text-[#0c1420]"
+            className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#ffb020] px-3 py-3 text-base font-bold text-[#0b1220]"
             onClick={() => setOpen(false)}
           >
             <Phone className="size-4" />
             {contact.phoneDisplay}
           </a>
         </div>
-      </div>
+      )}
     </header>
   );
 }

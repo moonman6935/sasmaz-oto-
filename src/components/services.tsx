@@ -1,0 +1,115 @@
+/* eslint-disable @next/next/no-img-element */
+"use client";
+
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  BatteryCharging,
+  CircleDot,
+  Disc3,
+  Gauge,
+  type LucideIcon,
+} from "lucide-react";
+import type { MouseEvent } from "react";
+import { RevealItem, ScrollOrchestra } from "@/components/scroll-reveal";
+import { contact } from "@/lib/contact";
+
+const small: { icon: LucideIcon; title: string; copy: string }[] = [
+  {
+    icon: BatteryCharging,
+    title: "Akü Takviye",
+    copy: "Aracınız çalışmıyorsa yerinde takviye ve akü kontrolü.",
+  },
+  {
+    icon: CircleDot,
+    title: "Lastik",
+    copy: "Patlak lastikte yol kenarında hızlı müdahale.",
+  },
+  {
+    icon: Gauge,
+    title: "Motor Arıza",
+    copy: "Arıza tespiti ve atölyede onarım.",
+  },
+  {
+    icon: Disc3,
+    title: "Fren & Balata",
+    copy: "Fren sistemi kontrolü ve balata değişimi.",
+  },
+];
+
+function trackSpotlight(event: MouseEvent<HTMLElement>) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+}
+
+export function Services() {
+  return (
+    <section id="hizmetler" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <ScrollOrchestra>
+          <RevealItem>
+            <p className="eyebrow">Hizmetler</p>
+            <h2 className="section-title mt-3">
+              Çekiciden tamire, tek ekip.
+            </h2>
+          </RevealItem>
+
+          <div className="mt-12 grid gap-4 lg:grid-cols-4 lg:grid-rows-2">
+            <RevealItem className="lg:col-span-2 lg:row-span-2">
+              <motion.a
+                href={`tel:${contact.phoneTel}`}
+                whileHover={{ y: -6 }}
+                className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl border border-white/10"
+              >
+                <img
+                  src="/img/roadside-call.webp"
+                  alt="Gece yol kenarında arızalanan araç ve yardım çağıran sürücü"
+                  loading="lazy"
+                  className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,11,21,0)_30%,rgba(6,11,21,0.95)_100%)]" />
+                <div className="relative p-7 sm:p-9">
+                  <span className="rounded-full bg-[#ffb020] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0b1220]">
+                    7/24
+                  </span>
+                  <h3 className="mt-4 font-display text-4xl font-extrabold uppercase text-white sm:text-5xl">
+                    Çekici & Yol Yardım
+                  </h3>
+                  <p className="mt-3 max-w-md text-slate-300">
+                    Yolda kaldığınız yere geliriz. Aracınız platforma güvenle
+                    alınır, istediğiniz noktaya ya da atölyemize taşınır.
+                  </p>
+                  <span className="mt-6 inline-flex items-center gap-2 font-semibold text-[#ffb020]">
+                    Hemen arayın
+                    <ArrowUpRight className="size-5 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </span>
+                </div>
+              </motion.a>
+            </RevealItem>
+
+            {small.map(({ icon: Icon, title, copy }) => (
+              <RevealItem key={title}>
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  onMouseMove={trackSpotlight}
+                  className="spot group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-[#0d1525] p-6"
+                >
+                  <div className="relative">
+                    <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-[#ffb020]/10 text-[#ffb020] transition duration-500 group-hover:rotate-[-12deg] group-hover:bg-[#ffb020] group-hover:text-[#0b1220]">
+                      <Icon className="size-6" />
+                    </span>
+                    <h3 className="mt-5 font-display text-2xl font-bold uppercase text-white">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{copy}</p>
+                  </div>
+                </motion.div>
+              </RevealItem>
+            ))}
+          </div>
+        </ScrollOrchestra>
+      </div>
+    </section>
+  );
+}
