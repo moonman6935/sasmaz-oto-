@@ -158,37 +158,51 @@
 
 .tow-runner {
   width: max-content;
-  animation: tow-drive 9s linear infinite;
+  animation: tow-drive 10s linear infinite;
 }
 
-.truck-body {
-  animation: truck-bounce 0.55s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-
-.spokes {
+.rim-spin {
+  transform-box: fill-box;
   transform-origin: center;
-  animation: wheel-spin 0.55s linear infinite;
+  animation: wheel-spin 0.7s linear infinite;
 }
 
-.beacon {
-  animation: beacon-flash 0.7s steps(2, end) infinite;
+.beacon-bulb {
+  animation: beacon-flash 0.65s steps(2, end) infinite;
 }
 
-.brake-light {
+.beacon-bulb.delay {
+  animation-delay: 0.32s;
+}
+
+.tail-lamp {
   animation: brake-pulse 1.4s ease-in-out infinite;
 }
 
-.dust circle {
+.road-dust circle {
   animation: dust-drift 0.9s ease-out infinite;
 }
 
-.dust circle:nth-child(2) {
+.road-dust circle:nth-child(2) {
   animation-delay: 0.15s;
 }
 
-.dust circle:nth-child(3) {
+.road-dust circle:nth-child(3) {
   animation-delay: 0.3s;
+}
+
+.shared-fleet {
+  animation: truck-bounce 0.7s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* CSS scroll-driven cues (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  .service-tile {
+    animation: tile-in linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
 }
 
 .speed-lines {
@@ -231,18 +245,6 @@
   transform: translate(220%, 0);
 }
 
-.dispatch-truck {
-  transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.dispatch-stage.rolling .dispatch-truck,
-.dispatch-stage.onroad .dispatch-truck {
-  transform: translateX(145%);
-}
-
-.dispatch-stage.onroad .dispatch-truck {
-  animation: truck-idle 0.7s ease-in-out infinite;
-}
 
 /* Repair workshop */
 .repair-section {
@@ -257,9 +259,6 @@
   background-size: 28px 28px;
 }
 
-.repair-bay .car-on-lift {
-  animation: lift-bob 3.2s ease-in-out infinite;
-}
 
 .repair-bay .wrench {
   animation: wrench-turn 2.4s ease-in-out infinite;
@@ -350,6 +349,17 @@
   }
   100% {
     transform: translateX(110%);
+  }
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -535,11 +545,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tow-runner,
-  .truck-body,
-  .spokes,
-  .beacon,
-  .brake-light,
-  .dust circle,
+  .rim-spin,
+  .beacon-bulb,
+  .tail-lamp,
+  .road-dust circle,
+  .shared-fleet,
   .lane-dashes,
   .speed-lines,
   .repair-bay .car-on-lift,
@@ -554,7 +564,7 @@
   .contact-orbit,
   .city-glow,
   .stars,
-  .dispatch-stage.onroad .dispatch-truck {
+  .service-tile {
     animation: none !important;
   }
 }
