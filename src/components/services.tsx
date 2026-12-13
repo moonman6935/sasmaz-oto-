@@ -53,6 +53,9 @@ export function Services() {
             <h2 className="section-title mt-3">
               Çekiciden tamire, tek ekip.
             </h2>
+            <p className="mt-3 max-w-xl text-slate-400">
+              Ankara Sincan ve çevresinde 7/24 çekici, yol yardım ve tamir.
+            </p>
           </RevealItem>
 
           <div className="mt-12 grid gap-4 lg:grid-cols-4 lg:grid-rows-2">
@@ -77,8 +80,9 @@ export function Services() {
                     Çekici & Yol Yardım
                   </h3>
                   <p className="mt-3 max-w-md text-slate-300">
-                    Yolda kaldığınız yere geliriz. Aracınız platforma güvenle
-                    alınır, istediğiniz noktaya ya da atölyemize taşınır.
+                    Ankara Sincan bölgesinde yolda kaldığınız yere geliriz.
+                    Aracınız platforma güvenle alınır, istediğiniz noktaya ya da
+                    atölyemize taşınır.
                   </p>
                   <span className="mt-6 inline-flex items-center gap-2 font-semibold text-[#ffb020]">
                     Hemen arayın

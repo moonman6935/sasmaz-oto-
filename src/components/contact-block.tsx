@@ -31,7 +31,7 @@ export function ContactBlock() {
               Gece gündüz açığız.
             </h2>
             <p className="mx-auto mt-4 max-w-md text-slate-400">
-              Bir telefonla usta ve ekip yola çıksın.
+              Ankara Sincan bölgesinde bir telefonla usta ve ekip yola çıksın.
             </p>
           </RevealItem>
 

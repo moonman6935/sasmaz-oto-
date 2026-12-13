@@ -14,13 +14,13 @@ const barlow = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "Şaşmaz Oto | 7/24 Çekici ve Araç Tamiri — Ankara",
+  title: "Şaşmaz Oto | 7/24 Çekici ve Araç Tamiri — Ankara Sincan",
   description:
-    "Şaşmaz Oto: Ankara'da gece gündüz yol yardım, çekici ve araç tamiri. Telefonla usta ve ekip yola çıkar. 0536 428 06 18",
+    "Şaşmaz Oto: Ankara Sincan bölgesinde gece gündüz yol yardım, çekici ve araç tamiri. Telefonla usta ve ekip yola çıkar. 0536 428 06 18",
   openGraph: {
-    title: "Şaşmaz Oto | 7/24 Çekici ve Araç Tamiri",
+    title: "Şaşmaz Oto | 7/24 Çekici ve Araç Tamiri — Ankara Sincan",
     description:
-      "Gece gündüz açığız. Telefon veya WhatsApp ile usta ve ekip yola çıkar.",
+      "Ankara Sincan bölgesinde gece gündüz açığız. Telefon veya WhatsApp ile usta ve ekip yola çıkar.",
     locale: "tr_TR",
     type: "website",
   },

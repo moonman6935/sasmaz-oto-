@@ -2,6 +2,7 @@ import { Wrench } from "lucide-react";
 
 const words = [
   "7/24 Açık",
+  "Ankara Sincan",
   "Çekici",
   "Yol Yardım",
   "Akü Takviye",

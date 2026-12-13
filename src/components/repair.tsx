@@ -65,7 +65,7 @@ export function Repair() {
             <p className="eyebrow">Araç tamiri</p>
             <h2 className="section-title mt-3">Ustası işinin başında.</h2>
             <p className="mt-4 max-w-md text-slate-400">
-              Çektiğimiz aracı yarı yolda bırakmayız. Tamiri de Şaşmaz Oto Sanayi
+              Çektiğimiz aracı yarı yolda bırakmayız. Sincan’daki Şaşmaz Oto Sanayi
               Sitesi&apos;ndeki atölyemizde yapılır.
             </p>
           </RevealItem>

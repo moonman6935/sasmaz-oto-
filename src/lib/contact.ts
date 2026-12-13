@@ -4,7 +4,8 @@ export const contact = {
   phoneTel: "+905364280618",
   whatsappUrl: "https://wa.me/905364280618",
   email: "kadirusta175@gmail.com",
-  address: "Şaşmaz Oto Sanayi Sitesi, Ankara",
+  address: "Şaşmaz Oto Sanayi Sitesi, Sincan / Ankara",
+  region: "Ankara · Sincan",
   hours: "Her gün, 24 saat",
-  tagline: "Gece gündüz açığız.",
+  tagline: "Ankara Sincan bölgesinde gece gündüz açığız.",
 } as const;

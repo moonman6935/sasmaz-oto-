@@ -11,7 +11,7 @@ import { contact } from "@/lib/contact";
 
 const facts = [
   { icon: Clock3, label: "7 gün 24 saat" },
-  { icon: MapPin, label: "Ankara" },
+  { icon: MapPin, label: "Ankara · Sincan" },
   { icon: Wrench, label: "Çekici + tamir" },
 ];
 
@@ -52,7 +52,7 @@ export function Hero() {
           <RevealItem>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur">
               <span className="live-dot size-2 rounded-full bg-[#34d399]" />
-              Şu an açığız · Gece gündüz hizmet
+              Şu an açığız · Ankara Sincan
             </span>
           </RevealItem>
           <RevealItem>
@@ -65,8 +65,8 @@ export function Hero() {
           </RevealItem>
           <RevealItem>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
-              Bir telefonla usta ve ekip yola çıksın. Çekici, yol yardım ve araç
-              tamiri tek numarada.
+              Ankara Sincan ve çevresinde bir telefonla usta ve ekip yola çıksın.
+              Çekici, yol yardım ve araç tamiri tek numarada.
             </p>
           </RevealItem>
           <RevealItem>
