@@ -11,6 +11,7 @@ const words = [
   "Ön Takım",
   "Mekanik Aksam",
   "Motor Tamiri",
+  "Yazıyla Çözülmeyen Arıza Ustası",
 ];
 
 export function Marquee() {

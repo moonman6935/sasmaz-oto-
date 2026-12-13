@@ -51,14 +51,18 @@ export default function Home() {
           id="tamir"
           flip
           eyebrow="Oto tamir · Motor"
-          title="Motorun ustası işinin başında."
-          copy="Motor, manuel şanzıman, ön takım ve mekanik aksam tamiri Sincan'daki Şaşmaz Oto Sanayi Sitesi'nde yapılır."
+          title="Yazıyla çözülmeyen arıza ustası."
+          copy="Başka yerde çözülemeyen arızalar burada çözülür. Motor, manuel şanzıman, ön takım ve mekanik aksam tamiri Sincan'daki atölyemizde."
           badge="Atölye açık"
           image={{
             src: "/img/engine-repair.webp",
             alt: "Sehpaya alınmış araç motorunu onaran usta",
           }}
           jobs={[
+            {
+              title: "Yazıyla Çözülmeyen Arıza",
+              copy: "Başka yerde yazıyla, cihazla çözülemeyen inatçı arızalarda usta teşhisi ve onarım.",
+            },
             {
               title: "Motor Arıza & Onarım",
               copy: "Arıza lambası, çekiş düşüklüğü, çalışmama. Motor tespit ve onarım.",

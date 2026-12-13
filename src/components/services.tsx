@@ -58,7 +58,8 @@ export function Services() {
               Tamirden elektriğe, tek atölye.
             </h2>
             <p className="mt-3 max-w-xl text-slate-400">
-              Ankara Sincan&apos;da oto tamir, oto elektrik ve motor tamiri.
+              Ankara Sincan&apos;da yazıyla çözülmeyen arıza ustası; oto
+              tamir, oto elektrik ve motor tamiri.
             </p>
           </RevealItem>
 
@@ -84,8 +85,8 @@ export function Services() {
                     Oto Tamir
                   </h3>
                   <p className="mt-3 max-w-md text-slate-300">
-                    Motor, şanzıman, ön takım ve mekanik aksam tamiri
-                    Sincan&apos;daki atölyemizde. Gece gündüz açığız.
+                    Yazıyla çözülmeyen arıza ustası. Motor, şanzıman, ön
+                    takım ve mekanik aksam tamiri Sincan&apos;da.
                   </p>
                   <span className="mt-6 inline-flex items-center gap-2 font-semibold text-[#ffb020]">
                     Hemen arayın
