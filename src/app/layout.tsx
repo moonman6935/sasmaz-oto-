@@ -16,7 +16,7 @@ const barlow = Barlow_Condensed({
 export const metadata: Metadata = {
   title: "Şaşmaz Oto | Oto Tamir, Oto Elektrik ve Motor Tamiri — Ankara Sincan",
   description:
-    "Şaşmaz Oto: Ankara Sincan bölgesinde gece gündüz oto tamir, oto elektrik ve motor tamiri. Telefonla usta ve ekip yola çıkar. 0536 428 06 18",
+    "Şaşmaz Oto: Ankara Sincan bölgesinde gece gündüz oto tamir, oto elektrik, şarj-marş dinamosu, şanzıman ve ön takım tamiri. Telefonla usta ve ekip yola çıkar. 0536 428 06 18",
   openGraph: {
     title: "Şaşmaz Oto | Oto Tamir, Oto Elektrik ve Motor Tamiri — Ankara Sincan",
     description:

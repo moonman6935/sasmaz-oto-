@@ -4,9 +4,9 @@
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  BatteryCharging,
   Cog,
-  Disc3,
-  Gauge,
+  Settings2,
   type LucideIcon,
   Zap,
 } from "lucide-react";
@@ -16,27 +16,27 @@ import { contact } from "@/lib/contact";
 
 const small: { icon: LucideIcon; title: string; copy: string; href: string }[] = [
   {
-    icon: Zap,
-    title: "Oto Elektrik",
-    copy: "Akü, marş, şarj ve aydınlatma arızaları.",
+    icon: BatteryCharging,
+    title: "Şarj Dinamosu",
+    copy: "Şarj dinamosu onarımı ve değişimi.",
     href: "#elektrik",
   },
   {
-    icon: Cog,
-    title: "Motor Tamiri",
-    copy: "Motor arızalarında tespit, bakım ve onarım.",
+    icon: Zap,
+    title: "Marş Dinamosu",
+    copy: "Marş basmama sorunlarında dinamo onarımı.",
+    href: "#elektrik",
+  },
+  {
+    icon: Settings2,
+    title: "Manuel Şanzıman",
+    copy: "Vites ve şanzıman arızalarında onarım.",
     href: "#tamir",
   },
   {
-    icon: Gauge,
-    title: "Arıza Tespiti",
-    copy: "Arıza lambası yandıysa sorunun kaynağını buluruz.",
-    href: "#surec",
-  },
-  {
-    icon: Disc3,
-    title: "Fren & Balata",
-    copy: "Fren sistemi kontrolü ve balata değişimi.",
+    icon: Cog,
+    title: "Ön Takım",
+    copy: "Ön takım tamiri ve parça değişimi.",
     href: "#tamir",
   },
 ];
@@ -84,8 +84,8 @@ export function Services() {
                     Oto Tamir
                   </h3>
                   <p className="mt-3 max-w-md text-slate-300">
-                    Aracınızın mekanik arızaları Sincan&apos;daki atölyemizde
-                    tespit edilir ve onarılır. Gece gündüz açığız.
+                    Motor, şanzıman, ön takım ve mekanik aksam tamiri
+                    Sincan&apos;daki atölyemizde. Gece gündüz açığız.
                   </p>
                   <span className="mt-6 inline-flex items-center gap-2 font-semibold text-[#ffb020]">
                     Hemen arayın

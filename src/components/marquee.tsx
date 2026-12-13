@@ -5,10 +5,12 @@ const words = [
   "Ankara Sincan",
   "Oto Tamir",
   "Oto Elektrik",
+  "Şarj Dinamosu",
+  "Marş Dinamosu",
+  "Manuel Şanzıman",
+  "Ön Takım",
+  "Mekanik Aksam",
   "Motor Tamiri",
-  "Arıza Tespiti",
-  "Akü & Şarj",
-  "Fren & Balata",
 ];
 
 export function Marquee() {

@@ -22,7 +22,7 @@ export default function Home() {
           id="elektrik"
           eyebrow="Oto elektrik"
           title="Elektrik arızası bizde çözülür."
-          copy="Çalışmayan araç, yanmayan far, biten akü. Elektrik arızalarını Sincan'daki atölyemizde bulur ve onarırız."
+          copy="Şarj dinamosu, marş dinamosu, akü ve elektrik arızalarını Sincan'daki atölyemizde bulur ve onarırız."
           badge="Elektrik arıza tespiti"
           image={{
             src: "/img/auto-electric.webp",
@@ -30,20 +30,20 @@ export default function Home() {
           }}
           jobs={[
             {
+              title: "Şarj Dinamosu",
+              copy: "Şarj dinamosu kontrolü, onarımı ve değişimi. Aküyü doldurmayan araçlarda çözüm.",
+            },
+            {
+              title: "Marş Dinamosu",
+              copy: "Marş basmama, tıkırtı ve marş dinamosu arızalarında onarım ve değişim.",
+            },
+            {
               title: "Akü & Şarj Sistemi",
-              copy: "Akü kontrolü, takviye ve değişimi; şarj sistemi kontrolü.",
+              copy: "Akü ölçümü, takviye ve değişimi; şarj hattı kontrolü.",
             },
             {
-              title: "Marş & Alternatör",
-              copy: "Marş basmama ve şarj etmeme sorunlarında onarım.",
-            },
-            {
-              title: "Far & Aydınlatma",
-              copy: "Far, stop, sinyal ve iç aydınlatma arızaları.",
-            },
-            {
-              title: "Tesisat & Sigorta",
-              copy: "Kablo tesisatı, sigorta ve röle arızalarının tespiti.",
+              title: "Far, Tesisat & Sigorta",
+              copy: "Aydınlatma, kablo tesisatı, sigorta ve röle arızalarının tespiti.",
             },
           ]}
         />
@@ -52,7 +52,7 @@ export default function Home() {
           flip
           eyebrow="Oto tamir · Motor"
           title="Motorun ustası işinin başında."
-          copy="Arıza lambasından motor onarımına, işiniz Sincan'daki Şaşmaz Oto Sanayi Sitesi'nde yapılır."
+          copy="Motor, manuel şanzıman, ön takım ve mekanik aksam tamiri Sincan'daki Şaşmaz Oto Sanayi Sitesi'nde yapılır."
           badge="Atölye açık"
           image={{
             src: "/img/engine-repair.webp",
@@ -60,20 +60,20 @@ export default function Home() {
           }}
           jobs={[
             {
-              title: "Motor Arıza Tespiti",
-              copy: "Arıza lambası, çekiş düşüklüğü, çalışmama. Sorunu bulur, onarırız.",
+              title: "Motor Arıza & Onarım",
+              copy: "Arıza lambası, çekiş düşüklüğü, çalışmama. Motor tespit ve onarım.",
             },
             {
-              title: "Motor Bakım & Onarım",
-              copy: "Motorun mekanik bakım ve onarım işleri.",
+              title: "Manuel Şanzıman",
+              copy: "Manuel şanzıman arızası, vites geçiş sorunları, onarım ve değişim.",
             },
             {
-              title: "Fren & Balata",
-              copy: "Fren sistemi kontrolü, balata ve disk değişimi.",
+              title: "Ön Takım Tamir & Değişim",
+              copy: "Rot, balans, salıncak, ön takım parçalarının tamiri ve değişimi.",
             },
             {
-              title: "Genel Bakım",
-              copy: "Periyodik bakım ve yola çıkmadan önce genel kontrol.",
+              title: "Mekanik Aksam Tamiri",
+              copy: "Araç üzerindeki mekanik aksamların tamiri, söküm ve montaj.",
             },
           ]}
         />
