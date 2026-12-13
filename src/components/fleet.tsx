@@ -8,12 +8,13 @@ import {
   useTransform,
 } from "framer-motion";
 import { useEffect, useState } from "react";
-import { TruckArt } from "@/components/truck-art";
+import { CarArt } from "@/components/car-art";
 import { cn } from "@/lib/utils";
 
 const stops = [
   { id: "hizmetler", label: "Hizmetler" },
   { id: "surec", label: "Süreç" },
+  { id: "elektrik", label: "Elektrik" },
   { id: "tamir", label: "Tamir" },
   { id: "iletisim", label: "İletişim" },
 ];
@@ -23,8 +24,8 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 /**
- * The hero truck and the scroll-progress truck are one element: it starts
- * parked on the hero road, then shrinks onto the bottom road strip and
+ * The hero car and the scroll-progress car are one element: it starts
+ * parked on the workshop floor, then shrinks onto the bottom strip and
  * drives along it as the page scrolls.
  */
 export function Fleet() {
@@ -72,7 +73,7 @@ export function Fleet() {
     const dockWidth = w >= 768 ? 104 : 80;
     const t = smooth(clamp(scrollY.get() / Math.max(1, h * 0.55)));
     const dockX = 12 + scrollYProgress.get() * (w - dockWidth - 24);
-    return { width, heroX, heroBottom: h * 0.085, dockWidth, dockX, t };
+    return { width, heroX, heroBottom: h * 0.07, dockWidth, dockX, t };
   };
 
   const width = useTransform(() => geo().width);
@@ -128,7 +129,7 @@ export function Fleet() {
             animate={{ x: 0 }}
             transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
           >
-            <TruckArt className="truck-bob w-full drop-shadow-[0_18px_24px_rgba(0,0,0,0.55)]" />
+            <CarArt className="w-full drop-shadow-[0_18px_24px_rgba(0,0,0,0.55)]" />
           </motion.div>
         </motion.div>
       )}

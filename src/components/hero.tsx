@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+ 
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -12,7 +12,7 @@ import { contact } from "@/lib/contact";
 const facts = [
   { icon: Clock3, label: "7 gün 24 saat" },
   { icon: MapPin, label: "Ankara · Sincan" },
-  { icon: Wrench, label: "Çekici + tamir" },
+  { icon: Wrench, label: "Tamir + elektrik" },
 ];
 
 export function Hero() {
@@ -21,7 +21,7 @@ export function Hero() {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const skylineY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -120]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
@@ -32,17 +32,15 @@ export function Hero() {
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[linear-gradient(180deg,#040812_0%,#0a1430_70%,#0b1535_100%)]"
     >
       <motion.img
-        src="/img/skyline-night.webp"
+        src="/img/garage-bg.webp"
         alt=""
-        className="skyline-mask absolute inset-x-0 bottom-[14svh] -z-20 h-[42%] w-full object-cover object-bottom lg:h-[58%]"
-        style={{ y: skylineY }}
+        className="absolute inset-0 -z-20 size-full scale-110 object-cover object-bottom"
+        style={{ y: bgY }}
       />
 
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,8,18,0.9)_30%,rgba(4,8,18,0)_75%)] lg:bg-[linear-gradient(90deg,rgba(4,8,18,0.92)_0%,rgba(4,8,18,0.6)_45%,rgba(4,8,18,0)_70%)]" />
 
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-[20svh] border-t border-[#ffb020]/40 bg-[linear-gradient(180deg,#141b29_0%,#0b111c_100%)]">
-        <div className="lane absolute inset-x-0 top-[62%] h-[5px] opacity-80" />
-      </div>
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-[3px] bg-[linear-gradient(90deg,transparent,#ffb020,transparent)] opacity-60" />
 
       <motion.div
         className="mx-auto w-full max-w-6xl px-5 pt-28 sm:px-8 sm:pt-36 lg:pt-44"
@@ -57,16 +55,16 @@ export function Hero() {
           </RevealItem>
           <RevealItem>
             <h1 className="mt-6 font-display text-[3.4rem] font-extrabold uppercase leading-[0.9] tracking-tight text-white sm:text-7xl lg:text-[5.5rem]">
-              Yolda mı kaldınız?
+              Arıza mı var?
               <span className="block bg-[linear-gradient(90deg,#ffb020,#ff7a00)] bg-clip-text text-transparent">
-                Şaşmaz Oto yolda.
+                Şaşmaz Oto çözer.
               </span>
             </h1>
           </RevealItem>
           <RevealItem>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
-              Ankara Sincan ve çevresinde bir telefonla usta ve ekip yola çıksın.
-              Çekici, yol yardım ve araç tamiri tek numarada.
+              Ankara Sincan&apos;da oto tamir, oto elektrik ve motor tamiri.
+              Bir telefonla usta ve ekip yola çıksın.
             </p>
           </RevealItem>
           <RevealItem>
@@ -104,7 +102,7 @@ export function Hero() {
         </ScrollOrchestra>
       </motion.div>
 
-      {/* Room for the shared truck that parks on the road */}
+      {/* Room for the shared car parked on the workshop floor */}
       <div className="min-h-[38svh] flex-1" />
     </section>
   );

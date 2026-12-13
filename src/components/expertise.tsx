@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+ 
 "use client";
 
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
@@ -7,26 +7,27 @@ import { useRef, useState } from "react";
 import { RevealItem, ScrollOrchestra } from "@/components/scroll-reveal";
 import { cn } from "@/lib/utils";
 
-const jobs = [
-  {
-    title: "Motor & Arıza Tespiti",
-    copy: "Arıza lambası, çekiş düşüklüğü, çalışmama. Sorunu bulur, onarırız.",
-  },
-  {
-    title: "Fren & Balata",
-    copy: "Fren sistemi kontrolü, balata ve disk değişimi.",
-  },
-  {
-    title: "Akü & Elektrik",
-    copy: "Akü takviye ve değişimi, şarj ve marş sorunları.",
-  },
-  {
-    title: "Genel Bakım",
-    copy: "Periyodik bakım ve yola çıkmadan önce genel kontrol.",
-  },
-];
+export type ExpertiseProps = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  copy: string;
+  badge: string;
+  image: { src: string; alt: string };
+  jobs: { title: string; copy: string }[];
+  flip?: boolean;
+};
 
-export function Repair() {
+export function Expertise({
+  id,
+  eyebrow,
+  title,
+  copy,
+  badge,
+  image,
+  jobs,
+  flip = false,
+}: ExpertiseProps) {
   const [open, setOpen] = useState(0);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -41,33 +42,34 @@ export function Repair() {
   );
 
   return (
-    <section id="tamir" ref={ref} className="relative py-24 sm:py-32">
+    <section
+      id={id}
+      ref={ref}
+      className={cn("relative py-24 sm:py-32", flip && "bg-[#060b15]")}
+    >
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
         <motion.div
-          className="relative aspect-[4/3] overflow-hidden"
+          className={cn("relative aspect-[4/3] overflow-hidden", flip && "lg:order-2")}
           style={{ clipPath: clip }}
         >
           <motion.img
-            src="/img/workshop-scene.webp"
-            alt="Şaşmaz Oto atölyesinde lifte alınmış araç"
+            src={image.src}
+            alt={image.alt}
             loading="lazy"
             className="absolute inset-0 size-full scale-[1.18] object-cover"
             style={{ y: imageY }}
           />
           <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#060b15]/85 px-3.5 py-2 text-sm font-semibold text-white backdrop-blur">
             <span className="live-dot size-2 rounded-full bg-[#34d399]" />
-            Atölye açık
+            {badge}
           </span>
         </motion.div>
 
         <ScrollOrchestra>
           <RevealItem>
-            <p className="eyebrow">Araç tamiri</p>
-            <h2 className="section-title mt-3">Ustası işinin başında.</h2>
-            <p className="mt-4 max-w-md text-slate-400">
-              Çektiğimiz aracı yarı yolda bırakmayız. Sincan’daki Şaşmaz Oto Sanayi
-              Sitesi&apos;ndeki atölyemizde yapılır.
-            </p>
+            <p className="eyebrow">{eyebrow}</p>
+            <h2 className="section-title mt-3">{title}</h2>
+            <p className="mt-4 max-w-md text-slate-400">{copy}</p>
           </RevealItem>
 
           <div className="mt-8 divide-y divide-white/10 border-y border-white/10">

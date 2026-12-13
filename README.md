@@ -1,6 +1,6 @@
 # Şaşmaz Oto
 
-Ankara için 7/24 çekici, yol yardım ve araç tamiri sitesi. Hareketli çekici animasyonu, usta–ekip sefer sahnesi ve etkileşimli tamir atölyesi içerir.
+Ankara Sincan'daki Şaşmaz Oto için oto tamir, oto elektrik ve motor tamiri sitesi. Kaydırmayla ilerleyen araç, adım adım süreç sahnesi ve etkileşimli hizmet bölümleri içerir.
 
 ## Çalıştırma
 
@@ -9,15 +9,15 @@ npm install
 npm run dev
 ```
 
-Tarayıcıda `http://127.0.0.1:3000` adresini açın.
+Tarayıcıda `http://localhost:3000` adresini açın.
 
 ## Görseller
 
-`public/img` altındaki çekici, atölye, yol kenarı ve şehir silüeti görselleri bu proje için üretilmiş illüstrasyonlardır. `scripts/cutout.mjs` ve `scripts/wheels.mjs`, çekici görselinin arka planını temizleyip dönen tekerlek parçalarını çıkarır.
+`public/img` altındaki araç, atölye, oto elektrik ve motor görselleri bu proje için üretilmiş illüstrasyonlardır. `scripts/cutout.mjs`, araç görselinin beyaz arka planını temizler.
 
 ## İletişim
 
 - Telefon / WhatsApp: 0536 428 06 18
-- Adres: Şaşmaz Oto Sanayi Sitesi, Ankara
+- Adres: Şaşmaz Oto Sanayi Sitesi, Sincan / Ankara
 - Çalışma saatleri: Her gün, 24 saat
 - E-posta: kadirusta175@gmail.com

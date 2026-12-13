@@ -3,12 +3,12 @@ import { Wrench } from "lucide-react";
 const words = [
   "7/24 Açık",
   "Ankara Sincan",
-  "Çekici",
-  "Yol Yardım",
-  "Akü Takviye",
-  "Motor Arıza",
+  "Oto Tamir",
+  "Oto Elektrik",
+  "Motor Tamiri",
+  "Arıza Tespiti",
+  "Akü & Şarj",
   "Fren & Balata",
-  "Araç Tamiri",
 ];
 
 export function Marquee() {

@@ -129,39 +129,26 @@ body {
   color: #fff;
 }
 
-.skyline-mask {
-  mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
-}
-
 .lane {
   background: repeating-linear-gradient(90deg, #ffb020 0 48px, transparent 48px 96px);
   animation: lane-move 0.7s linear infinite;
 }
 
-.wheel-spin {
-  animation: spin 0.9s linear infinite;
-}
-
-.truck-bob {
-  animation: truck-bob 0.5s ease-in-out infinite;
-}
-
-.truck-beacon {
-  translate: -50% -50%;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(255, 176, 32, 0.9) 0%, rgba(255, 122, 0, 0.35) 35%, transparent 70%);
-  animation: beacon 0.9s ease-in-out infinite;
-}
-
-.truck-beam {
+.car-beam {
   translate: 0 -50%;
-  background: linear-gradient(90deg, rgba(255, 236, 179, 0.5), transparent);
-  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
+  background: linear-gradient(90deg, rgba(255, 236, 179, 0.55), transparent);
+  clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%);
   filter: blur(6px);
+  animation: car-beam 3.2s ease-in-out infinite;
 }
 
-.skyline-pan {
-  animation: skyline-pan 30s linear infinite;
+.car-scan-mask {
+  mask: url("/img/car.png") center / 100% 100% no-repeat;
+}
+
+.car-scan {
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 120, 0.55), transparent);
+  animation: car-scan 3.6s ease-in-out infinite;
 }
 
 .marquee {
@@ -228,33 +215,29 @@ body {
   }
 }
 
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
-@keyframes truck-bob {
-  50% {
-    translate: 0 -1.2%;
-  }
-}
-
-@keyframes beacon {
+@keyframes car-beam {
   0%,
   100% {
-    opacity: 0.25;
-    scale: 0.7;
+    opacity: 0.55;
+  }
+  45% {
+    opacity: 1;
   }
   50% {
+    opacity: 0.3;
+  }
+  55% {
     opacity: 1;
-    scale: 1.15;
   }
 }
 
-@keyframes skyline-pan {
-  to {
-    translate: -50% 0;
+@keyframes car-scan {
+  0% {
+    translate: -120% 0;
+  }
+  60%,
+  100% {
+    translate: 680% 0;
   }
 }
 
@@ -287,10 +270,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .lane,
-  .wheel-spin,
-  .truck-bob,
-  .truck-beacon,
-  .skyline-pan,
+  .car-beam,
+  .car-scan,
   .marquee,
   .live-dot,
   .step-pulse,

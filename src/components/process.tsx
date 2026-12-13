@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+ 
 "use client";
 
 import {
@@ -7,29 +7,34 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { PhoneCall, ShieldCheck, Truck } from "lucide-react";
+import { Activity, PhoneCall, ShieldCheck } from "lucide-react";
 import { useRef, useState } from "react";
-import { TruckArt } from "@/components/truck-art";
 import { cn } from "@/lib/utils";
 
 const steps = [
   {
     icon: PhoneCall,
     title: "Arayın ya da yazın",
-    copy: "Konumunuzu ve sorunu söyleyin. Telefon ve WhatsApp hattımız gece gündüz açık.",
+    copy: "Arıza lambası mı yandı, araç çalışmıyor mu? Sorunu anlatın. Telefon ve WhatsApp hattımız gece gündüz açık.",
     chip: "Çağrı alındı",
+    image: "/img/dashboard-warning.webp",
+    alt: "Gösterge panelinde yanan arıza lambaları ve arama yapan sürücü",
   },
   {
-    icon: Truck,
-    title: "Usta ve ekip yola çıkar",
-    copy: "Çekici ve ekip hemen size yönlendirilir.",
-    chip: "Ekip yolda",
+    icon: Activity,
+    title: "Arıza tespiti",
+    copy: "Aracınız kontrol edilir, arızanın kaynağı bulunur ve yapılacak iş size anlatılır.",
+    chip: "Arıza bulundu",
+    image: "/img/diagnostics.webp",
+    alt: "Arıza tespit cihazıyla aracı kontrol eden usta",
   },
   {
     icon: ShieldCheck,
-    title: "Yerinde çözüm ya da atölye",
-    copy: "Aracınız yerinde çalıştırılır ya da Şaşmaz Oto Sanayi Sitesi'ndeki atölyemizde onarılır.",
-    chip: "Aracınız emin ellerde",
+    title: "Onarım ve teslim",
+    copy: "Onarım Sincan'daki atölyemizde yapılır, aracınız çalışır halde teslim edilir.",
+    chip: "Aracınız hazır",
+    image: "/img/handover.webp",
+    alt: "Onarılan aracın anahtarını müşteriye teslim eden usta",
   },
 ];
 
@@ -53,7 +58,7 @@ export function Process() {
         <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14">
           <div>
             <p className="eyebrow">Nasıl çalışır</p>
-            <h2 className="section-title mt-3">Üç adımda yoldasınız.</h2>
+            <h2 className="section-title mt-3">Üç adımda aracınız hazır.</h2>
 
             <div className="relative mt-6 lg:mt-10">
               <div className="absolute bottom-3 left-[19px] top-3 w-px bg-white/10" />
@@ -109,46 +114,20 @@ export function Process() {
           </div>
 
           <div className="relative aspect-[4/3] max-h-[34svh] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0a1430] lg:max-h-none">
-            <motion.img
-              src="/img/roadside-call.webp"
-              alt="Yol kenarında yardım çağıran sürücü"
-              loading="lazy"
-              className="absolute inset-0 size-full object-cover"
-              animate={{ opacity: active === 0 ? 1 : 0, scale: active === 0 ? 1 : 1.08 }}
-              transition={{ duration: 0.7 }}
-            />
-
-            <motion.div
-              className="absolute inset-0"
-              animate={{ opacity: active === 1 ? 1 : 0 }}
-              transition={{ duration: 0.7 }}
-            >
-              <img
-                src="/img/skyline-night.webp"
-                alt=""
+            {steps.map((step, index) => (
+              <motion.img
+                key={step.image}
+                src={step.image}
+                alt={step.alt}
                 loading="lazy"
-                className="skyline-pan absolute inset-y-0 left-0 h-[82%] w-[200%] max-w-none object-cover object-bottom"
+                className="absolute inset-0 size-full object-cover"
+                animate={{
+                  opacity: active === index ? 1 : 0,
+                  scale: active === index ? 1 : 1.08,
+                }}
+                transition={{ duration: 0.7 }}
               />
-              <div className="absolute inset-x-0 bottom-0 h-[26%] border-t border-[#ffb020]/40 bg-[#101725]">
-                <div className="lane absolute inset-x-0 top-[55%] h-1" />
-              </div>
-              <motion.div
-                className="absolute bottom-[9%] left-[8%] w-[78%]"
-                animate={{ x: active === 1 ? "0%" : active < 1 ? "-120%" : "130%" }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <TruckArt className="truck-bob w-full" />
-              </motion.div>
-            </motion.div>
-
-            <motion.img
-              src="/img/workshop-scene.webp"
-              alt="Atölyede lifte alınmış araç ve usta"
-              loading="lazy"
-              className="absolute inset-0 size-full object-cover"
-              animate={{ opacity: active === 2 ? 1 : 0, scale: active === 2 ? 1 : 1.08 }}
-              transition={{ duration: 0.7 }}
-            />
+            ))}
 
             <AnimatePresence mode="wait">
               <motion.span

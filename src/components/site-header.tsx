@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "#hizmetler", label: "Hizmetler" },
   { href: "#surec", label: "Nasıl Çalışır" },
-  { href: "#tamir", label: "Araç Tamiri" },
+  { href: "#elektrik", label: "Oto Elektrik" },
+  { href: "#tamir", label: "Oto Tamir" },
   { href: "#iletisim", label: "İletişim" },
 ];
 

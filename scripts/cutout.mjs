@@ -1,4 +1,4 @@
-// Turns the white-background truck illustration into a right-facing transparent PNG.
+// Turns the white-background vehicle illustration into a right-facing transparent PNG.
 import sharp from "sharp";
 
 const [src, out, threshold = "246"] = process.argv.slice(2);

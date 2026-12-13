@@ -4,36 +4,40 @@
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  BatteryCharging,
+  Cog,
   Disc3,
   Gauge,
   type LucideIcon,
-  Wrench,
+  Zap,
 } from "lucide-react";
 import type { MouseEvent } from "react";
 import { RevealItem, ScrollOrchestra } from "@/components/scroll-reveal";
 import { contact } from "@/lib/contact";
 
-const small: { icon: LucideIcon; title: string; copy: string }[] = [
+const small: { icon: LucideIcon; title: string; copy: string; href: string }[] = [
   {
-    icon: BatteryCharging,
-    title: "Akü Takviye",
-    copy: "Aracınız çalışmıyorsa yerinde takviye ve akü kontrolü.",
+    icon: Zap,
+    title: "Oto Elektrik",
+    copy: "Akü, marş, şarj ve aydınlatma arızaları.",
+    href: "#elektrik",
+  },
+  {
+    icon: Cog,
+    title: "Motor Tamiri",
+    copy: "Motor arızalarında tespit, bakım ve onarım.",
+    href: "#tamir",
   },
   {
     icon: Gauge,
-    title: "Motor Arıza",
-    copy: "Arıza tespiti ve atölyede onarım.",
+    title: "Arıza Tespiti",
+    copy: "Arıza lambası yandıysa sorunun kaynağını buluruz.",
+    href: "#surec",
   },
   {
     icon: Disc3,
     title: "Fren & Balata",
     copy: "Fren sistemi kontrolü ve balata değişimi.",
-  },
-  {
-    icon: Wrench,
-    title: "Genel Bakım",
-    copy: "Periyodik bakım ve yola çıkmadan önce genel kontrol.",
+    href: "#tamir",
   },
 ];
 
@@ -51,10 +55,10 @@ export function Services() {
           <RevealItem>
             <p className="eyebrow">Hizmetler</p>
             <h2 className="section-title mt-3">
-              Çekiciden tamire, tek ekip.
+              Tamirden elektriğe, tek atölye.
             </h2>
             <p className="mt-3 max-w-xl text-slate-400">
-              Ankara Sincan ve çevresinde 7/24 çekici, yol yardım ve tamir.
+              Ankara Sincan&apos;da oto tamir, oto elektrik ve motor tamiri.
             </p>
           </RevealItem>
 
@@ -66,8 +70,8 @@ export function Services() {
                 className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl border border-white/10"
               >
                 <img
-                  src="/img/roadside-call.webp"
-                  alt="Gece yol kenarında arızalanan araç ve yardım çağıran sürücü"
+                  src="/img/workshop-scene.webp"
+                  alt="Atölyede lifte alınmış araç ve çalışan usta"
                   loading="lazy"
                   className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105"
                 />
@@ -77,12 +81,11 @@ export function Services() {
                     7/24
                   </span>
                   <h3 className="mt-4 font-display text-4xl font-extrabold uppercase text-white sm:text-5xl">
-                    Çekici & Yol Yardım
+                    Oto Tamir
                   </h3>
                   <p className="mt-3 max-w-md text-slate-300">
-                    Ankara Sincan bölgesinde yolda kaldığınız yere geliriz.
-                    Aracınız platforma güvenle alınır, istediğiniz noktaya ya da
-                    atölyemize taşınır.
+                    Aracınızın mekanik arızaları Sincan&apos;daki atölyemizde
+                    tespit edilir ve onarılır. Gece gündüz açığız.
                   </p>
                   <span className="mt-6 inline-flex items-center gap-2 font-semibold text-[#ffb020]">
                     Hemen arayın
@@ -92,12 +95,13 @@ export function Services() {
               </motion.a>
             </RevealItem>
 
-            {small.map(({ icon: Icon, title, copy }) => (
+            {small.map(({ icon: Icon, title, copy, href }) => (
               <RevealItem key={title}>
-                <motion.div
+                <motion.a
+                  href={href}
                   whileHover={{ y: -6 }}
                   onMouseMove={trackSpotlight}
-                  className="spot group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-[#0d1525] p-6"
+                  className="spot group relative block h-full overflow-hidden rounded-3xl border border-white/10 bg-[#0d1525] p-6"
                 >
                   <div className="relative">
                     <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-[#ffb020]/10 text-[#ffb020] transition duration-500 group-hover:rotate-[-12deg] group-hover:bg-[#ffb020] group-hover:text-[#0b1220]">
@@ -108,7 +112,7 @@ export function Services() {
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-400">{copy}</p>
                   </div>
-                </motion.div>
+                </motion.a>
               </RevealItem>
             ))}
           </div>
