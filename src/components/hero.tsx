@@ -63,7 +63,7 @@ export function Hero() {
           </RevealItem>
           <RevealItem>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
-              Ankara Sincan&apos;da yazıyla çözülmeyen arıza ustası.
+              Ankara Sincan&apos;da çözülmeyen arıza ustası.
               Oto tamir, oto elektrik ve motor tamiri tek numarada.
             </p>
           </RevealItem>

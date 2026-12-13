@@ -51,7 +51,7 @@ export default function Home() {
           id="tamir"
           flip
           eyebrow="Oto tamir · Motor"
-          title="Yazıyla çözülmeyen arıza ustası."
+          title="Çözülmeyen arıza ustası."
           copy="Başka yerde çözülemeyen arızalar burada çözülür. Motor, manuel şanzıman, ön takım ve mekanik aksam tamiri Sincan'daki atölyemizde."
           badge="Atölye açık"
           image={{
@@ -60,8 +60,8 @@ export default function Home() {
           }}
           jobs={[
             {
-              title: "Yazıyla Çözülmeyen Arıza",
-              copy: "Başka yerde yazıyla, cihazla çözülemeyen inatçı arızalarda usta teşhisi ve onarım.",
+              title: "Çözülmeyen Arıza Ustası",
+              copy: "Başka yerde çözülemeyen inatçı arızalarda usta teşhisi ve onarım.",
             },
             {
               title: "Motor Arıza & Onarım",
